@@ -1,0 +1,41 @@
+# node / frontend
+node_modules/
+dist/
+.vite/
+
+# env
+/Backend/.env
+.env.* 
+*.local
+/Backend/key.txt
+
+# OS
+.DS_Store
+Thumbs.db
+Backend/key.txt
+
+# python / backend
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE
+.vscode/
+.idea/
+
+# logs
+*.log
+
+# build artifacts
+build/
+/backend/.env.local
+/backend/.env.development.local
+/backend/.env.test.local
+/backend/.env.production.local
+
+Backend/key.txt
+.env
+node_modules
+__pycache__

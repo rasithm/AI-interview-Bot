@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AI Interview Bot - Futuristic Design System
+All colors MUST be HSL. Futuristic gradients, glassmorphism, animations.
+*/
+
+@layer base {
+  :root {
+    /* Futuristic Color Palette */
+    --background: 240 12% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 240 12% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 240 12% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Primary Gradient: Blue to Purple */
+    --primary: 245 80% 60%;
+    --primary-foreground: 210 40% 98%;
+    --primary-gradient: linear-gradient(135deg, hsl(245 80% 60%), hsl(270 80% 60%));
+
+    /* Secondary Gradient: Purple to Pink */
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --secondary-gradient: linear-gradient(135deg, hsl(270 80% 60%), hsl(315 80% 60%));
+
+    /* Hero Gradient: Blue to Purple to Pink */
+    --hero-gradient: linear-gradient(135deg, hsl(245 80% 60%), hsl(270 80% 60%), hsl(315 80% 60%));
+
+    /* Accent Colors */
+    --accent: 315 80% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --muted: 240 12% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Glass Morphism */
+    --glass: 240 12% 12% / 0.7;
+    --glass-border: 240 12% 20%;
+
+    /* Borders & Inputs */
+    --border: 240 12% 20%;
+    --input: 240 12% 12%;
+    --ring: 245 80% 60%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 240 12% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 245 80% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 240 12% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 12% 20%;
+    --sidebar-ring: 245 80% 60%;
+
+    /* Glow Effects */
+    --glow-primary: 0 0 20px hsl(245 80% 60% / 0.5);
+    --glow-secondary: 0 0 20px hsl(270 80% 60% / 0.5);
+    --glow-accent: 0 0 20px hsl(315 80% 60% / 0.5);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Same colors for dark mode since this is a dark theme */
+    --background: 240 12% 6%;
+    --foreground: 210 40% 98%;
+    --card: 240 12% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 240 12% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 245 80% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 240 12% 15%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 315 80% 60%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 240 12% 20%;
+    --input: 240 12% 12%;
+    --ring: 245 80% 60%;
+    --sidebar-background: 240 12% 8%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 245 80% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 240 12% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 240 12% 20%;
+    --sidebar-ring: 245 80% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 600;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Components */
+  .glass {
+    background: rgba(15, 15, 23, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card {
+    @apply glass rounded-xl p-6 transition-all duration-300;
+  }
+
+  .glass-card:hover {
+    background: rgba(15, 15, 23, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Gradient Backgrounds */
+  .bg-hero-gradient {
+    background: var(--hero-gradient);
+  }
+
+  .bg-primary-gradient {
+    background: var(--primary-gradient);
+  }
+
+  .bg-secondary-gradient {
+    background: var(--secondary-gradient);
+  }
+
+  /* Glow Effects */
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-secondary {
+    box-shadow: var(--glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  /* Animations */
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+    to { box-shadow: 0 0 30px rgba(99, 102, 241, 0.6); }
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .animate-gradient {
+    animation: gradient-shift 3s ease infinite;
+    background-size: 200% 200%;
+  }
+}

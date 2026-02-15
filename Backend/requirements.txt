@@ -1,0 +1,14 @@
+
+fastapi
+uvicorn[standard]
+python-dotenv
+httpx
+openai
+sqlalchemy>=1.4  # for async use SQLAlchemy 1.4+ with async
+supabase
+alembic           # migrations if you want
+pydantic
+passlib[bcrypt]   # password hashing
+python-jose[cryptography]  # JWT
+aiofiles          # for file handling in FastAPI
+pytest 
